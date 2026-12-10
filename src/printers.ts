@@ -3,9 +3,9 @@ import { printers as prettierPrinters } from 'prettier/plugins/estree';
 
 import type { PluginOptions } from './options.js';
 import {
-  checkPrettierIgnore,
-  docMatchesString,
+  doesDocMatchString,
   fixPreviousPrint,
+  isPrettierIgnored,
   printRawText,
   printTemplateContent,
   printTemplateTag,
@@ -28,7 +28,7 @@ function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
     ) => Promise<AST.builders.Doc>,
   ) => {
     if (node && isGlimmerTemplate(node)) {
-      if (checkPrettierIgnore(path)) {
+      if (isPrettierIgnored(path)) {
         return printRawText(path, options);
       }
 
@@ -76,7 +76,7 @@ function print(
   const { node } = path;
 
   if (isGlimmerTemplateParent(node)) {
-    if (checkPrettierIgnore(path)) {
+    if (isPrettierIgnored(path)) {
       return printRawText(path, options);
     } else {
       let printed = printer.print(path, options, print, args);
@@ -85,10 +85,10 @@ function print(
       trimPrinted(printed);
 
       // Remove semicolons so we can manage them ourselves
-      if (docMatchesString(printed[0], ';')) {
+      if (doesDocMatchString(printed[0], ';')) {
         printed.shift();
       }
-      if (docMatchesString(printed.at(-1), ';')) {
+      if (doesDocMatchString(printed.at(-1), ';')) {
         printed.pop();
       }
 
@@ -97,11 +97,11 @@ function print(
       // Always remove export default so we start with a blank slate.
       // Prettier 3.10+ prints an empty string between `export` and `default`.
       const defaultIndex = printed.findIndex(
-        (doc, index) => index > 0 && !docMatchesString(doc, ''),
+        (doc, index) => index > 0 && !doesDocMatchString(doc, ''),
       );
       if (
-        docMatchesString(printed[0], 'export') &&
-        docMatchesString(printed[defaultIndex], 'default')
+        doesDocMatchString(printed[0], 'export') &&
+        doesDocMatchString(printed[defaultIndex], 'default')
       ) {
         printed = printed.slice(defaultIndex + 1);
         trimPrinted(printed);
