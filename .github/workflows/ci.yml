@@ -26,13 +26,37 @@ jobs:
 
       - run: pnpm lint
 
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
   test:
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['18', '20', '22', '24']
+        node-version: ['22', '24']
 
     steps:
       - uses: actions/checkout@v6
@@ -51,6 +75,41 @@ jobs:
       - run: pnpm build
 
       - run: pnpm test:all
+
+  # Vitest 5 and Vite 8 need Node 22, so older Node versions test the built
+  # package from the build job with the newest Vitest and Vite they support.
+  test-old-node:
+    needs: build
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['18', '20']
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - run: pnpm add -D -w vitest@3 @vitest/ui@3 vite@6 --allow-build='!esbuild'
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - run: pnpm vitest run --config vitest.built.config.mjs
+
+      - run: pnpm test
+        working-directory: examples
 
 
   test-prettier-versions:
