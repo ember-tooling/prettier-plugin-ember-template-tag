@@ -40,6 +40,7 @@ const customRules = {
     ],
     'unicorn/custom-error-definition': 'error',
     'unicorn/no-array-callback-reference': 'off',
+    'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
     'unicorn/no-empty-file': 'off',
     'unicorn/no-null': 'off',
     'unicorn/prefer-module': 'off',
@@ -48,6 +49,7 @@ const customRules = {
       'error',
       { allowList: { args: true, doc: true, Doc: true, env: true } },
     ],
+    'unicorn/single-line-block-comment-style': 'off',
   },
 };
 
