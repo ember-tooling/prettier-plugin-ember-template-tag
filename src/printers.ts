@@ -94,12 +94,16 @@ function print(
 
       trimPrinted(printed);
 
-      // Always remove export default so we start with a blank slate
+      // Always remove export default so we start with a blank slate.
+      // Prettier 3.10+ prints an empty string between `export` and `default`.
+      const defaultIndex = printed.findIndex(
+        (doc, index) => index > 0 && !docMatchesString(doc, ''),
+      );
       if (
         docMatchesString(printed[0], 'export') &&
-        docMatchesString(printed[1], 'default')
+        docMatchesString(printed[defaultIndex], 'default')
       ) {
-        printed = printed.slice(2);
+        printed = printed.slice(defaultIndex + 1);
         trimPrinted(printed);
       }
 
