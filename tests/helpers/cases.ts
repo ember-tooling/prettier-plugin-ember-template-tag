@@ -23,19 +23,19 @@ export async function getCases(
           baseDirectory,
           path.join(directory.toString(), entry.name),
         );
-      } else {
-        const filename = path.join(directory.toString(), entry.name);
-        const code = fs.readFileSync(filename, 'utf8');
-        const name = path
-          .relative(baseDirectory.toString(), filename)
-          .replaceAll('\\', '/');
-
-        return {
-          name,
-          code,
-          path: filename,
-        };
       }
+
+      const filename = path.join(directory.toString(), entry.name);
+      const code = fs.readFileSync(filename, 'utf8');
+      const name = path
+        .relative(baseDirectory.toString(), filename)
+        .replaceAll('\\', '/');
+
+      return {
+        name,
+        code,
+        path: filename,
+      };
     }),
   );
 

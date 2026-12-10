@@ -3,9 +3,9 @@ import { printers as prettierPrinters } from 'prettier/plugins/estree';
 
 import type { PluginOptions } from './options.js';
 import {
-  checkPrettierIgnore,
-  docMatchesString,
+  doesDocMatchString,
   fixPreviousPrint,
+  isPrettierIgnored,
   printRawText,
   printTemplateContent,
   printTemplateTag,
@@ -18,6 +18,13 @@ import { type NodeType, PRINTER_NAME } from './utils/index.js';
 
 const printer = prettierPrinters['estree'] as Printer<NodeType>;
 
+/**
+ * Formats the contents of each `<template>` tag with Prettier's glimmer parser.
+ * Templates marked with `prettier-ignore`, and templates that fail to format,
+ * are printed unchanged. Adds `export default` to top-level templates when
+ * `templateExportDefault` is set. Saves the result on the next statement so
+ * `print` can add a semicolon after the template if needed.
+ */
 function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
   const { node } = path;
 
@@ -28,7 +35,7 @@ function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
     ) => Promise<AST.builders.Doc>,
   ) => {
     if (node && isGlimmerTemplate(node)) {
-      if (checkPrettierIgnore(path)) {
+      if (isPrettierIgnored(path)) {
         return printRawText(path, options);
       }
 
@@ -60,13 +67,25 @@ function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
   };
 }
 
+/**
+ * Stops Prettier from visiting the children of template nodes, because `embed`
+ * prints each template as a whole.
+ */
 function getVisitorKeys(node: NodeType, nonTraversableKeys: Set<string>) {
-  if (node && isGlimmerTemplate(node)) {
-    return [];
-  }
-  return printer.getVisitorKeys?.(node, nonTraversableKeys) || [];
+  return node && isGlimmerTemplate(node)
+    ? []
+    : printer.getVisitorKeys?.(node, nonTraversableKeys) || [];
 }
 
+/**
+ * Prints statements that contain a template with the estree printer, then
+ * removes the semicolons and `export default` it printed so the plugin controls
+ * them. Adds `export default` back when `templateExportDefault` is set.
+ *
+ * For other nodes, adds a semicolon to the end of the previous template when
+ * `semi` is set and the node would otherwise be read as a continuation of the
+ * template, then prints the node with the estree printer.
+ */
 function print(
   path: AstPath<NodeType>,
   options: PluginOptions<NodeType>,
@@ -76,41 +95,45 @@ function print(
   const { node } = path;
 
   if (isGlimmerTemplateParent(node)) {
-    if (checkPrettierIgnore(path)) {
+    if (isPrettierIgnored(path)) {
       return printRawText(path, options);
-    } else {
-      let printed = printer.print(path, options, print, args);
-
-      assert('Expected Glimmer doc to be an array', Array.isArray(printed));
-      trimPrinted(printed);
-
-      // Remove semicolons so we can manage them ourselves
-      if (docMatchesString(printed[0], ';')) {
-        printed.shift();
-      }
-      if (docMatchesString(printed.at(-1), ';')) {
-        printed.pop();
-      }
-
-      trimPrinted(printed);
-
-      // Always remove export default so we start with a blank slate
-      if (
-        docMatchesString(printed[0], 'export') &&
-        docMatchesString(printed[1], 'default')
-      ) {
-        printed = printed.slice(2);
-        trimPrinted(printed);
-      }
-
-      if (options.templateExportDefault) {
-        printed.unshift('export ', 'default ');
-      }
-
-      saveCurrentPrintOnSiblingNode(path, printed);
-
-      return printed;
     }
+
+    let printed = printer.print(path, options, print, args);
+
+    assert('Expected Glimmer doc to be an array', Array.isArray(printed));
+    trimPrinted(printed);
+
+    // Remove semicolons so we can manage them ourselves
+    if (doesDocMatchString(printed[0], ';')) {
+      printed.shift();
+    }
+    if (doesDocMatchString(printed.at(-1), ';')) {
+      printed.pop();
+    }
+
+    trimPrinted(printed);
+
+    // Always remove export default so we start with a blank slate.
+    // Prettier 3.10+ prints an empty string between `export` and `default`.
+    const defaultIndex = printed.findIndex(
+      (doc, index) => index > 0 && !doesDocMatchString(doc, ''),
+    );
+    if (
+      doesDocMatchString(printed[0], 'export') &&
+      doesDocMatchString(printed[defaultIndex], 'default')
+    ) {
+      printed = printed.slice(defaultIndex + 1);
+      trimPrinted(printed);
+    }
+
+    if (options.templateExportDefault) {
+      printed.unshift('export ', 'default ');
+    }
+
+    saveCurrentPrintOnSiblingNode(path, printed);
+
+    return printed;
   }
 
   if (options.semi && node?.extra?.['prevTemplatePrinted']) {
@@ -126,6 +149,7 @@ function print(
   return printer.print(path, options, print, args);
 }
 
+/** Prints nodes marked with `prettier-ignore` as their original source text. */
 function printPrettierIgnored(
   path: AstPath<NodeType>,
   options: PluginOptions<NodeType>,

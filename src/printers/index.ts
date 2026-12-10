@@ -2,9 +2,9 @@ export {
   fixPreviousPrint,
   saveCurrentPrintOnSiblingNode,
 } from './ambiguity.js';
-export { checkPrettierIgnore } from './ignore.js';
+export { isPrettierIgnored } from './ignore.js';
 export {
-  docMatchesString,
+  doesDocMatchString,
   printRawText,
   printTemplateContent,
   printTemplateTag,

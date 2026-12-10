@@ -26,13 +26,38 @@ jobs:
 
       - run: pnpm lint
 
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
   test:
+    needs: build
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['18', '20', '22', '24']
+        node-version: ['22', '24', '26']
 
     steps:
       - uses: actions/checkout@v6
@@ -48,12 +73,54 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
 
-      - run: pnpm test:all
+      - run: pnpm vitest run --config vitest.built.config.mjs
+
+      - run: pnpm test
+        working-directory: examples
+
+  # Vitest 5 and Vite 8 need Node 22, so older Node versions run the tests
+  # with the newest Vitest and Vite they support.
+  test-old-node:
+    needs: build
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['18', '20']
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - run: pnpm add -D -w vitest@3 @vitest/ui@3 vite@6 --allow-build='!esbuild'
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - run: pnpm vitest run --config vitest.built.config.mjs
+
+      - run: pnpm test
+        working-directory: examples
 
 
   test-prettier-versions:
+    needs: build
     runs-on: ubuntu-latest
 
     strategy:
@@ -62,7 +129,7 @@ jobs:
         # 3.9.0, 3.9.1 and 3.9.2 are intentionally excluded. They mis-parse
         # decorators on `declare` class fields and crash on tests/cases (see
         # issue #454). Fixed upstream in 3.9.3 (prettier/prettier#19492).
-        prettier-version: ['3.5.3', '3.6.0', '3.6.1', '3.6.2', '3.7.0', '3.7.1', '3.7.2', '3.7.3', '3.8.0', '3.8.1', '3.8.2', '3.8.3', '3.8.4', '3.8.5', '3.9.3', '3.9.4', '3.9.5', '3.9.6', 'latest']
+        prettier-version: ['3.5.3', '3.6.0', '3.6.1', '3.6.2', '3.7.0', '3.7.1', '3.7.2', '3.7.3', '3.8.0', '3.8.1', '3.8.2', '3.8.3', '3.8.4', '3.8.5', '3.9.3', '3.9.4', '3.9.5', '3.9.6', '3.9.7', '3.9.8', '3.9.9', '3.9.10', '3.10.0', '3.10.1', '3.10.2', 'latest']
 
     steps:
       - uses: actions/checkout@v6
@@ -80,6 +147,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
 
-      - run: pnpm test
+      - run: pnpm vitest run --config vitest.built.config.mjs

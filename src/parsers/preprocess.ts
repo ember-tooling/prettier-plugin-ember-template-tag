@@ -34,12 +34,12 @@ export function preprocessTemplateRange(
     prefix = '{/*';
     suffix = '*/}';
 
-    const nextToken = after.match(/\S+/);
+    const nextToken = /\S+/.exec(after);
 
     if (nextToken && (nextToken[0] === 'as' || nextToken[0] === 'satisfies')) {
       // Replace with parenthesized ObjectExpression
       prefix = '(' + prefix;
-      suffix = suffix + ')';
+      suffix += ')';
     }
   }
 

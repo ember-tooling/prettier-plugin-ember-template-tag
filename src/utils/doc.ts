@@ -7,11 +7,12 @@ import { doc as AST } from 'prettier';
 export function flattenDoc(doc: AST.builders.Doc): string[] {
   if (Array.isArray(doc)) {
     return doc.flatMap(flattenDoc);
-  } else if (typeof doc === 'string') {
-    return [doc];
-  } else if ('contents' in doc) {
-    return flattenDoc(doc.contents);
-  } else {
-    return [];
   }
+  if (typeof doc === 'string') {
+    return [doc];
+  }
+  if ('contents' in doc) {
+    return flattenDoc(doc.contents);
+  }
+  return [];
 }

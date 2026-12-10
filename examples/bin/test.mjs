@@ -66,7 +66,7 @@ const run = async () => {
       newLine();
       console.log('👯 Comparing files...');
 
-      let allFilesMatch = true;
+      let haveAllFilesMatched = true;
 
       for (const file of inputFiles) {
         const inputFilePath = path.join(inputDirectory, file);
@@ -90,23 +90,23 @@ const run = async () => {
               chalk.red('Fail'),
               `${file}: Formatted content does not match expected output.`,
             );
-            allFilesMatch = false;
+            haveAllFilesMatched = false;
           }
         } catch (error) {
           console.error(chalk.red(`Error processing ${file}:`), error);
-          allFilesMatch = false;
+          haveAllFilesMatched = false;
         }
       }
 
       newLine();
 
-      if (allFilesMatch) {
+      if (haveAllFilesMatched) {
         console.log('👋 Exiting...', chalk.green('SUCCESS'));
         process.exit(0);
-      } else {
-        console.log('👋 Exiting...', chalk.red('FAIL'));
-        process.exit(1);
       }
+
+      console.log('👋 Exiting...', chalk.red('FAIL'));
+      process.exit(1);
     });
   } catch (error) {
     console.error(chalk.red('💩 Error:'), error);
@@ -114,4 +114,4 @@ const run = async () => {
   }
 };
 
-run();
+await run();

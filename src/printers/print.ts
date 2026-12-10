@@ -10,13 +10,18 @@ import {
   TEMPLATE_TAG_OPEN,
 } from '../utils/index.js';
 
-export function docMatchesString(
+/** Returns `true` if the doc is a string equal to `string` once trimmed. */
+export function doesDocMatchString(
   doc: AST.builders.Doc | undefined,
   string: string,
 ): doc is string {
   return typeof doc === 'string' && doc.trim() === string;
 }
 
+/**
+ * Returns the node's source text unformatted. Template nodes are rebuilt from
+ * their template contents wrapped in `<template>` tags.
+ */
 export function printRawText(
   { node }: AstPath<NodeType>,
   options: PluginOptions,
@@ -61,11 +66,10 @@ export async function printTemplateContent(
 /**
  * Prints the given template content as a template tag.
  *
- * If `useHardline` is `true`, will use Prettier's hardline builder to force
- * each tag to print on a new line.
- *
- * If `useHardline` is `false`, will use Prettier's softline builder to allow
- * the tags to print on the same line if they fit.
+ * If the content contains an HTML tag or a Handlebars block, uses Prettier's
+ * hardline builder to force each tag to print on a new line. Otherwise uses
+ * Prettier's softline builder to allow the tags to print on the same line if
+ * they fit.
  */
 export function printTemplateTag(
   content: AST.builders.Doc,
@@ -96,14 +100,16 @@ export function printTemplateTag(
     return node;
   });
 
-  const useHardline = strings.some(
+  const shouldUseHardline = strings.some(
     (c) =>
       // contains angle bracket tag
       /<.+>/.test(c) ||
       // contains hbs block
       /{{~?#.+}}/.test(c),
   );
-  const line = useHardline ? AST.builders.hardline : AST.builders.softline;
+  const line = shouldUseHardline
+    ? AST.builders.hardline
+    : AST.builders.softline;
 
   const doc = [
     TEMPLATE_TAG_OPEN,
@@ -117,11 +123,11 @@ export function printTemplateTag(
 
 /** Remove the empty strings that Prettier added so we can manage them. */
 export function trimPrinted(printed: AST.builders.Doc[]): void {
-  while (docMatchesString(printed[0], '')) {
+  while (doesDocMatchString(printed[0], '')) {
     printed.shift();
   }
 
-  while (docMatchesString(printed.at(-1), '')) {
+  while (doesDocMatchString(printed.at(-1), '')) {
     printed.pop();
   }
 }

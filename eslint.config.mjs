@@ -28,6 +28,7 @@ const customRules = {
   rules: {
     'jsdoc/check-param-names': 'off',
     'jsdoc/newline-after-description': 'off',
+    'jsdoc/require-jsdoc': ['warn', { publicOnly: true }],
     'jsdoc/require-param': 'off',
     'jsdoc/require-param-type': 'off',
     'jsdoc/require-returns': 'off',
@@ -40,14 +41,17 @@ const customRules = {
     ],
     'unicorn/custom-error-definition': 'error',
     'unicorn/no-array-callback-reference': 'off',
+    'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
     'unicorn/no-empty-file': 'off',
     'unicorn/no-null': 'off',
+    'unicorn/no-useless-recursion': 'off',
     'unicorn/prefer-module': 'off',
     'unicorn/prefer-ternary': ['error', 'only-single-line'],
-    'unicorn/prevent-abbreviations': [
+    'unicorn/name-replacements': [
       'error',
       { allowList: { args: true, doc: true, Doc: true, env: true } },
     ],
+    'unicorn/single-line-block-comment-style': 'off',
   },
 };
 
