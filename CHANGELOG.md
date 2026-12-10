@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-10)
+
+* prettier-plugin-ember-template-tag 2.1.9 (patch)
+
+#### :bug: Bug Fix
+* `prettier-plugin-ember-template-tag`
+  * [#463](https://github.com/ember-tooling/prettier-plugin-ember-template-tag/pull/463) Update dependencies and fix export default removal on Prettier 3.10 ([@evoactivity](https://github.com/evoactivity))
+
+#### Committers: 1
+- Liam ([@evoactivity](https://github.com/evoactivity))
+
 ## Release (2026-08-19)
 
 * prettier-plugin-ember-template-tag 2.1.8 (patch)

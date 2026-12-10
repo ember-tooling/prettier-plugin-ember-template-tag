@@ -2,8 +2,8 @@
   "solution": {
     "prettier-plugin-ember-template-tag": {
       "impact": "patch",
-      "oldVersion": "2.1.7",
-      "newVersion": "2.1.8",
+      "oldVersion": "2.1.8",
+      "newVersion": "2.1.9",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-08-19)\n\n* prettier-plugin-ember-template-tag 2.1.8 (patch)\n\n#### :bug: Bug Fix\n* `prettier-plugin-ember-template-tag`\n  * [#460](https://github.com/ember-tooling/prettier-plugin-ember-template-tag/pull/460) Warn when Prettier 3.9.0-3.9.2 is in use (#454) ([@evoactivity](https://github.com/evoactivity))\n\n#### Committers: 1\n- Liam ([@evoactivity](https://github.com/evoactivity))\n"
+  "description": "## Release (2026-12-10)\n\n* prettier-plugin-ember-template-tag 2.1.9 (patch)\n\n#### :bug: Bug Fix\n* `prettier-plugin-ember-template-tag`\n  * [#463](https://github.com/ember-tooling/prettier-plugin-ember-template-tag/pull/463) Update dependencies and fix export default removal on Prettier 3.10 ([@evoactivity](https://github.com/evoactivity))\n\n#### Committers: 1\n- Liam ([@evoactivity](https://github.com/evoactivity))\n"
 }
