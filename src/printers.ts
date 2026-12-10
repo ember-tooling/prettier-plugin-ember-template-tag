@@ -78,43 +78,43 @@ function print(
   if (isGlimmerTemplateParent(node)) {
     if (isPrettierIgnored(path)) {
       return printRawText(path, options);
-    } else {
-      let printed = printer.print(path, options, print, args);
-
-      assert('Expected Glimmer doc to be an array', Array.isArray(printed));
-      trimPrinted(printed);
-
-      // Remove semicolons so we can manage them ourselves
-      if (doesDocMatchString(printed[0], ';')) {
-        printed.shift();
-      }
-      if (doesDocMatchString(printed.at(-1), ';')) {
-        printed.pop();
-      }
-
-      trimPrinted(printed);
-
-      // Always remove export default so we start with a blank slate.
-      // Prettier 3.10+ prints an empty string between `export` and `default`.
-      const defaultIndex = printed.findIndex(
-        (doc, index) => index > 0 && !doesDocMatchString(doc, ''),
-      );
-      if (
-        doesDocMatchString(printed[0], 'export') &&
-        doesDocMatchString(printed[defaultIndex], 'default')
-      ) {
-        printed = printed.slice(defaultIndex + 1);
-        trimPrinted(printed);
-      }
-
-      if (options.templateExportDefault) {
-        printed.unshift('export ', 'default ');
-      }
-
-      saveCurrentPrintOnSiblingNode(path, printed);
-
-      return printed;
     }
+
+    let printed = printer.print(path, options, print, args);
+
+    assert('Expected Glimmer doc to be an array', Array.isArray(printed));
+    trimPrinted(printed);
+
+    // Remove semicolons so we can manage them ourselves
+    if (doesDocMatchString(printed[0], ';')) {
+      printed.shift();
+    }
+    if (doesDocMatchString(printed.at(-1), ';')) {
+      printed.pop();
+    }
+
+    trimPrinted(printed);
+
+    // Always remove export default so we start with a blank slate.
+    // Prettier 3.10+ prints an empty string between `export` and `default`.
+    const defaultIndex = printed.findIndex(
+      (doc, index) => index > 0 && !doesDocMatchString(doc, ''),
+    );
+    if (
+      doesDocMatchString(printed[0], 'export') &&
+      doesDocMatchString(printed[defaultIndex], 'default')
+    ) {
+      printed = printed.slice(defaultIndex + 1);
+      trimPrinted(printed);
+    }
+
+    if (options.templateExportDefault) {
+      printed.unshift('export ', 'default ');
+    }
+
+    saveCurrentPrintOnSiblingNode(path, printed);
+
+    return printed;
   }
 
   if (options.semi && node?.extra?.['prevTemplatePrinted']) {

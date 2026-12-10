@@ -103,10 +103,10 @@ const run = async () => {
       if (haveAllFilesMatched) {
         console.log('👋 Exiting...', chalk.green('SUCCESS'));
         process.exit(0);
-      } else {
-        console.log('👋 Exiting...', chalk.red('FAIL'));
-        process.exit(1);
       }
+
+      console.log('👋 Exiting...', chalk.red('FAIL'));
+      process.exit(1);
     });
   } catch (error) {
     console.error(chalk.red('💩 Error:'), error);
