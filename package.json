@@ -48,48 +48,44 @@
     "test:ui": "vitest --ui"
   },
   "dependencies": {
-    "@babel/traverse": "^7.29.0",
-    "content-tag": "^4.2.0"
+    "@babel/traverse": "^8.1.6",
+    "content-tag": "^4.3.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.28.5",
-    "@babel/types": "^7.29.0",
-    "@eslint/js": "^9.39.1",
-    "@tsconfig/node24": "^24.0.3",
-    "@tsconfig/strictest": "^2.0.8",
+    "@babel/eslint-parser": "^8.1.5",
+    "@babel/types": "^8.1.6",
+    "@eslint/js": "^10.0.1",
+    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/strictest": "^2.0.9",
     "@types/babel__core": "^7.20.5",
     "@types/babel__traverse": "^7.28.0",
-    "@types/node": "^24.10.1",
-    "@typescript-eslint/eslint-plugin": "^8.48.0",
-    "@typescript-eslint/parser": "^8.48.0",
-    "@vitest/eslint-plugin": "^1.5.1",
-    "@vitest/ui": "^4.0.14",
-    "concurrently": "^9.2.1",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^61.4.1",
-    "eslint-plugin-n": "^17.23.1",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
-    "eslint-plugin-unicorn": "^62.0.0",
-    "globals": "^16.5.0",
-    "prettier": "^3.8.3",
-    "prettier-plugin-jsdoc": "^1.7.0",
-    "release-plan": "^0.17.4",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.48.0",
-    "vite": "^6.4.2",
-    "vitest": "^4.0.14"
+    "@types/node": "^24.19.4",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "@vitest/ui": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsdoc": "^65.7.5",
+    "eslint-plugin-n": "^18.6.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-unicorn": "^80.0.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-jsdoc": "^1.8.1",
+    "release-plan": "^0.20.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "prettier": ">= 3.0.0"
   },
-  "packageManager": "pnpm@10.24.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": "18.* || >= 20"
-  },
-  "volta": {
-    "node": "20.19.6",
-    "pnpm": "10.24.0"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"

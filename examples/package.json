@@ -8,10 +8,10 @@
     "test": "node ./bin/test.mjs"
   },
   "dependencies": {
-    "prettier": "^3.7.3",
+    "prettier": "^3.10.2",
     "prettier-plugin-ember-template-tag": "workspace:^"
   },
   "devDependencies": {
-    "chalk": "^5.3.0"
+    "chalk": "^5.6.2"
   }
 }

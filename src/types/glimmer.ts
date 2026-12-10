@@ -11,9 +11,7 @@ import type {
 import type { ContentTag } from '../utils/content-tag.js';
 
 type GlimmerTemplateProperties = (
-  | BlockStatement
-  | ObjectExpression
-  | StaticBlock
+  BlockStatement | ObjectExpression | StaticBlock
 ) & {
   /**
    * Range of the contents, inclusive of inclusive of the

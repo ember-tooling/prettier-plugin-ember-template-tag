@@ -44,7 +44,7 @@ const customRules = {
     'unicorn/no-null': 'off',
     'unicorn/prefer-module': 'off',
     'unicorn/prefer-ternary': ['error', 'only-single-line'],
-    'unicorn/prevent-abbreviations': [
+    'unicorn/name-replacements': [
       'error',
       { allowList: { args: true, doc: true, Doc: true, env: true } },
     ],
