@@ -51,7 +51,7 @@ export function makeAmbiguousExpressionTest(
         describe('without semi, with newline', () => {
           test(`it formats ${testCase.name}`, async () => {
             const code = testCase.code
-              .replaceAll(AMBIGUOUS_PLACEHOLDER, ambiguousExpression)
+              .replaceAll(AMBIGUOUS_PLACEHOLDER, () => ambiguousExpression)
               .replaceAll(';\n', '\n');
             await behavesLikeFormattedAmbiguousCase(code, config.options);
           });
@@ -59,7 +59,7 @@ export function makeAmbiguousExpressionTest(
         describe('with semi, with newline', () => {
           test(`it formats ${testCase.name}`, async () => {
             const code = testCase.code
-              .replaceAll(AMBIGUOUS_PLACEHOLDER, ambiguousExpression)
+              .replaceAll(AMBIGUOUS_PLACEHOLDER, () => ambiguousExpression)
               .replaceAll('</template>\n', '</template>;\n')
               .replaceAll('<Signature>\n', '<Signature>;\n');
             await behavesLikeFormattedAmbiguousCase(code, config.options);
@@ -68,7 +68,7 @@ export function makeAmbiguousExpressionTest(
         describe('without semi, without newline', () => {
           test(`it formats ${testCase.name}`, async () => {
             const code = testCase.code
-              .replaceAll(AMBIGUOUS_PLACEHOLDER, ambiguousExpression)
+              .replaceAll(AMBIGUOUS_PLACEHOLDER, () => ambiguousExpression)
               .replaceAll(';\n', '');
             await behavesLikeFormattedAmbiguousCase(code, config.options);
           });
@@ -76,7 +76,7 @@ export function makeAmbiguousExpressionTest(
         describe('with semi, without newline', () => {
           test(`it formats ${testCase.name}`, async () => {
             const code = testCase.code
-              .replaceAll(AMBIGUOUS_PLACEHOLDER, ambiguousExpression)
+              .replaceAll(AMBIGUOUS_PLACEHOLDER, () => ambiguousExpression)
               .replaceAll('</template>\n', '</template>;')
               .replaceAll('<Signature>\n', '<Signature>;');
             await behavesLikeFormattedAmbiguousCase(code, config.options);
