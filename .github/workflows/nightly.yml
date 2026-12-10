@@ -27,7 +27,7 @@ jobs:
 
       - run: pnpm build
 
-      - run: pnpm test
+      - run: pnpm vitest run --config vitest.built.config.mjs
 
       - name: Create or comment on issue
         if: failure()
