@@ -43,6 +43,7 @@ const customRules = {
     'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
     'unicorn/no-empty-file': 'off',
     'unicorn/no-null': 'off',
+    'unicorn/no-useless-recursion': 'off',
     'unicorn/prefer-module': 'off',
     'unicorn/prefer-ternary': ['error', 'only-single-line'],
     'unicorn/name-replacements': [

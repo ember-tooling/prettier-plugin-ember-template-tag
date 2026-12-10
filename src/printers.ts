@@ -61,10 +61,9 @@ function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
 }
 
 function getVisitorKeys(node: NodeType, nonTraversableKeys: Set<string>) {
-  if (node && isGlimmerTemplate(node)) {
-    return [];
-  }
-  return printer.getVisitorKeys?.(node, nonTraversableKeys) || [];
+  return node && isGlimmerTemplate(node)
+    ? []
+    : printer.getVisitorKeys?.(node, nonTraversableKeys) || [];
 }
 
 function print(

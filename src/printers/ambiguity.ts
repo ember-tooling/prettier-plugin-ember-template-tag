@@ -25,10 +25,12 @@ export function saveCurrentPrintOnSiblingNode(
     ?.slice(index + 1)
     .find((n) => n?.type !== 'EmptyStatement');
 
-  if (nextNode) {
-    nextNode.extra = nextNode.extra || {};
-    nextNode.extra['prevTemplatePrinted'] = printed;
+  if (!nextNode) {
+    return;
   }
+
+  nextNode.extra ||= {};
+  nextNode.extra['prevTemplatePrinted'] = printed;
 }
 
 /** HACK to fix ASI semi-colons. */

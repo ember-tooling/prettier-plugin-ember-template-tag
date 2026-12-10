@@ -114,4 +114,4 @@ const run = async () => {
   }
 };
 
-run();
+await run();

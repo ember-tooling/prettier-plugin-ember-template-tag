@@ -14,6 +14,8 @@ let hasWarnedOnBrokenPrettierVersion = false;
 
 async function parse(text: string, options: ParserOptions<NodeType>) {
   if (!hasWarnedOnBrokenPrettierVersion) {
+    // Module-level so the warning shows once per process
+    // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
     hasWarnedOnBrokenPrettierVersion = true;
     warnOnBrokenPrettierVersion(prettierVersion);
   }
