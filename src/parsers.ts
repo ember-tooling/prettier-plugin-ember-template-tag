@@ -12,6 +12,12 @@ const parser = prettierParsers['babel-ts'] as Parser<NodeType>;
 
 let hasWarnedOnBrokenPrettierVersion = false;
 
+/**
+ * Parses a `.gjs` or `.gts` file. Replaces each `<template>` tag with a
+ * placeholder of the same length that babel-ts can parse, then converts the
+ * placeholders in the AST back into template nodes. Warns once if the running
+ * Prettier version is known to be broken.
+ */
 async function parse(text: string, options: ParserOptions<NodeType>) {
   if (!hasWarnedOnBrokenPrettierVersion) {
     // Module-level so the warning shows once per process

@@ -10,6 +10,7 @@ import {
   TEMPLATE_TAG_OPEN,
 } from '../utils/index.js';
 
+/** Returns `true` if the doc is a string equal to `string` once trimmed. */
 export function doesDocMatchString(
   doc: AST.builders.Doc | undefined,
   string: string,
@@ -17,6 +18,10 @@ export function doesDocMatchString(
   return typeof doc === 'string' && doc.trim() === string;
 }
 
+/**
+ * Returns the node's source text unformatted. Template nodes are rebuilt from
+ * their template contents wrapped in `<template>` tags.
+ */
 export function printRawText(
   { node }: AstPath<NodeType>,
   options: PluginOptions,

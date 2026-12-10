@@ -18,6 +18,13 @@ import { type NodeType, PRINTER_NAME } from './utils/index.js';
 
 const printer = prettierPrinters['estree'] as Printer<NodeType>;
 
+/**
+ * Formats the contents of each `<template>` tag with Prettier's glimmer parser.
+ * Templates marked with `prettier-ignore`, and templates that fail to format,
+ * are printed unchanged. Adds `export default` to top-level templates when
+ * `templateExportDefault` is set. Saves the result on the next statement so
+ * `print` can add a semicolon after the template if needed.
+ */
 function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
   const { node } = path;
 
@@ -60,12 +67,25 @@ function embed(path: AstPath<NodeType>, options: PluginOptions<NodeType>) {
   };
 }
 
+/**
+ * Stops Prettier from visiting the children of template nodes, because `embed`
+ * prints each template as a whole.
+ */
 function getVisitorKeys(node: NodeType, nonTraversableKeys: Set<string>) {
   return node && isGlimmerTemplate(node)
     ? []
     : printer.getVisitorKeys?.(node, nonTraversableKeys) || [];
 }
 
+/**
+ * Prints statements that contain a template with the estree printer, then
+ * removes the semicolons and `export default` it printed so the plugin controls
+ * them. Adds `export default` back when `templateExportDefault` is set.
+ *
+ * For other nodes, adds a semicolon to the end of the previous template when
+ * `semi` is set and the node would otherwise be read as a continuation of the
+ * template, then prints the node with the estree printer.
+ */
 function print(
   path: AstPath<NodeType>,
   options: PluginOptions<NodeType>,
@@ -129,6 +149,7 @@ function print(
   return printer.print(path, options, print, args);
 }
 
+/** Prints nodes marked with `prettier-ignore` as their original source text. */
 function printPrettierIgnored(
   path: AstPath<NodeType>,
   options: PluginOptions<NodeType>,

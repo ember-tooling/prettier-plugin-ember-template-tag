@@ -15,6 +15,10 @@ function hasPrettierIgnore(path: AstPath<NodeType>): boolean {
   return possibleComment === 'prettier-ignore';
 }
 
+/**
+ * Returns `true` if the node or any of its ancestors has a `prettier-ignore`
+ * comment.
+ */
 export function isPrettierIgnored(path: AstPath<NodeType>): boolean {
   if (hasPrettierIgnore(path)) {
     return true;
